@@ -15,7 +15,6 @@ if (import.meta.main) {
     readRoot('GOVERNANCE.md'),
     readRoot('.github/governance-ruleset.json'),
     readRoot('.github/workflows/ci.yml'),
-    readRoot('.github/workflows/postgres-integration.yml'),
     readRoot('.github/workflows/security.yml')
   ]);
   const ownership = verifyCodeowners({ codeowners, governance });

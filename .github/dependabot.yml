@@ -5,3 +5,14 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns: ['*']
+  # Security fixes only: a limit of 0 disables routine version-update pull requests.
+  - package-ecosystem: bun
+    directories:
+      - /
+      - /scripts/fixtures/developer-handoff
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0

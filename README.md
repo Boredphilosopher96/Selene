@@ -140,8 +140,8 @@ rejects unreviewed runtime dependencies, and caps its production runtime modules
 the foundation Storybook states with fixed viewport, locale, timezone, color scheme, and
 reduced-motion settings; committed snapshots make appearance regressions deterministic.
 
-Pull requests run the same quality gates plus dependency review, CodeQL, license checks,
-and SBOM generation without repository secrets.
+Pull requests run the same quality gates plus dependency review, CodeQL, and license
+checks without repository secrets. The release workflow generates the SBOM.
 
 ## Releases and deployment
 

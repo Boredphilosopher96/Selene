@@ -30,12 +30,12 @@ export const EMBEDDED_GENERATED_PROJECT_TOOLCHAIN: GeneratedProjectToolchainMani
     packages: Object.freeze({
       react: '19.2.8',
       reactDom: '19.2.8',
-      vite: '8.1.5',
+      vite: '8.1.7',
       viteReact: '6.0.4',
       typescript: '7.0.2',
-      storybook: '10.5.4',
-      storybookReactVite: '10.5.4',
-      storybookAddonA11y: '10.5.4'
+      storybook: '10.6.11',
+      storybookReactVite: '10.6.11',
+      storybookAddonA11y: '10.6.11'
     })
   });
 

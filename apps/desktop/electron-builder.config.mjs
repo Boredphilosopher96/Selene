@@ -12,14 +12,14 @@ const desktopManifest = JSON.parse(
 );
 const electronVersion = desktopManifest.devDependencies.electron;
 const electronRuntimeChecksums = {
-  'electron-v43.5.0-darwin-arm64.zip':
-    '0ff66247702f76eb8b50cc6768b5c89dab6db8d862f0e1eb099c81b08db46163',
-  'electron-v43.5.0-darwin-x64.zip':
-    '600ecc194624415a1fc2022f3d2a2b9a1452578596ed44f910cfa23d274cfa8f',
-  'electron-v43.5.0-linux-x64.zip':
-    '3d93fb0b9517fcd74107c628f61990bff60d3c2543694c28b26b1ef78b80def1',
-  'electron-v43.5.0-win32-x64.zip':
-    '1fc131e62cafa02f0c94b5ec730c4eb1e8ce75e5f5b84f3c52a3443d86058184'
+  'electron-v43.10.1-darwin-arm64.zip':
+    '6f5c559b4ff713dbb87b38c28b128a2f26b824041bf1188ea8fa41f5188598ba',
+  'electron-v43.10.1-darwin-x64.zip':
+    'e858eedb493d9280a51c17bfb29c37416a22a702d61519adce85d3bd0ead6089',
+  'electron-v43.10.1-linux-x64.zip':
+    '37e0737659a90feef9e005fd19a04a2745871e2e0ce019a949acc43f9e41cfbf',
+  'electron-v43.10.1-win32-x64.zip':
+    'ff9986831bf094c492caa2cfc34c0a8a769841f0973866f23f24388b8041c15a'
 };
 if (
   Object.keys(electronRuntimeChecksums).some(

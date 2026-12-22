@@ -275,9 +275,17 @@ async function selectSourceElement(
           Reflect.get(event, key) === value
       )
     );
+  // The bridge selects on pointerdown, so the selection UI can move the layout before release.
+  // The press must land on the bridge; the trusted click that follows may resolve elsewhere.
+  const pressedBridge = (events: unknown) =>
+    Array.isArray(events) &&
+    events.some(
+      (event) => event?.type === 'pointerdown' && event.trusted === true && event.owner === 'bridge'
+    ) &&
+    events.some((event) => event?.type === 'click' && event.trusted === true);
   expect(
     inputOwner === 'bridge'
-      ? hasPair(parentEvents, 'owner', 'bridge')
+      ? pressedBridge(parentEvents)
       : hasPair(parentEvents, 'owner', 'iframe') || hasPair(childEvents, 'nodeId', nodeId)
   ).toBe(true);
 }

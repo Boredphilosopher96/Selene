@@ -1267,9 +1267,18 @@ test('renders one compiled React artboard with prototype wiring on the unified d
             Reflect.get(event, ownerKey) === ownerValue
         )
       );
+    // The bridge selects on pointerdown, so the selection UI can move the layout before release.
+    // The press must land on the bridge; the trusted click that follows may resolve elsewhere.
+    const pressedBridge = (events: unknown) =>
+      Array.isArray(events) &&
+      events.some(
+        (event) =>
+          event?.type === 'pointerdown' && event.trusted === true && event.owner === 'bridge'
+      ) &&
+      events.some((event) => event?.type === 'click' && event.trusted === true);
     expect(
       mappedOwner === 'bridge'
-        ? hasPair(selectionWitness, 'owner', 'bridge')
+        ? pressedBridge(selectionWitness)
         : hasPair(selectionWitness, 'owner', 'iframe') ||
             hasPair(childWitness, 'nodeId', mappedNodeId)
     ).toBe(true);

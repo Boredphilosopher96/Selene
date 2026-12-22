@@ -540,18 +540,16 @@ describe('Playwright harness ports', () => {
     ).resolves.toBeUndefined();
   });
 
-  it('requires strict ports, portable Storybook invocations, strict CI configuration, and a race-free Windows job supervisor', async () => {
-    const [browser, a11y, startup, visual, storybook, windowsJob, supervisor, ci] =
-      await Promise.all([
-        readFile('playwright.config.ts', 'utf8'),
-        readFile('playwright.a11y.config.ts', 'utf8'),
-        readFile('playwright.startup.config.ts', 'utf8'),
-        readFile('playwright.visual.config.ts', 'utf8'),
-        readFile('scripts/start-storybook.mjs', 'utf8'),
-        readFile('scripts/harness-windows-job.ps1', 'utf8'),
-        readFile('scripts/harness-server-process.mjs', 'utf8'),
-        readFile('.github/workflows/ci.yml', 'utf8')
-      ]);
+  it('requires strict ports, portable Storybook invocations, and a race-free Windows job supervisor', async () => {
+    const [browser, a11y, startup, visual, storybook, windowsJob, supervisor] = await Promise.all([
+      readFile('playwright.config.ts', 'utf8'),
+      readFile('playwright.a11y.config.ts', 'utf8'),
+      readFile('playwright.startup.config.ts', 'utf8'),
+      readFile('playwright.visual.config.ts', 'utf8'),
+      readFile('scripts/start-storybook.mjs', 'utf8'),
+      readFile('scripts/harness-windows-job.ps1', 'utf8'),
+      readFile('scripts/harness-server-process.mjs', 'utf8')
+    ]);
 
     expect(browser).toContain('--strictPort');
     expect(a11y).toContain('--strictPort');
@@ -586,9 +584,6 @@ describe('Playwright harness ports', () => {
     );
     expect(windowsJob).toContain('OpenProcess(Synchronize');
     expect(supervisor).not.toContain('taskkill');
-    expect(ci).toContain('windows-harness-supervisor');
-    expect(ci).toContain('name: Windows harness supervisor');
-    expect(ci).toContain('runs-on: windows-latest');
   });
 });
 

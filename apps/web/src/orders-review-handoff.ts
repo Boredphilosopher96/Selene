@@ -58,8 +58,8 @@ export const ordersReviewHandoffManifest = Object.freeze({
     runtime: 'bun@1.3.14',
     react: '19.2.8',
     typescript: '7.0.2',
-    vite: '8.1.5',
-    storybook: '10.5.4'
+    vite: '8.1.7',
+    storybook: '10.6.11'
   },
   designSystem: { package: 'bundled local CSS', reference: 'src/styles.css' },
   scenarios: ['ready-orders', 'address-confirmation', 'empty-orders', 'unavailable-orders'],
