@@ -19,7 +19,6 @@ if (import.meta.main) {
   const [policySource, ...workflows] = await Promise.all([
     readRoot('.github/governance-ruleset.json'),
     readRoot('.github/workflows/ci.yml'),
-    readRoot('.github/workflows/postgres-integration.yml'),
     readRoot('.github/workflows/security.yml')
   ]);
   const policy = JSON.parse(policySource);

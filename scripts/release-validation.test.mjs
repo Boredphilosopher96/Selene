@@ -162,13 +162,15 @@ describe('desktop launch smoke sandbox contract', () => {
 });
 
 describe('runtime SBOM workflow contract', () => {
-  it('builds a desktop artifact before publishing SBOM provenance', async () => {
+  it('packages and attests the staged desktop artifacts that carry the SBOM', async () => {
     const workflow = await readFile(
-      new URL('../.github/workflows/security.yml', import.meta.url),
+      new URL('../.github/workflows/release-preparation.yml', import.meta.url),
       'utf8'
     );
-    expect(workflow).toContain('bun run desktop:package -- --platform linux --arch x64');
-    expect(workflow).toContain('artifacts/release-assets/linux-x64/*.sbom.cdx.json');
+    expect(workflow).toContain('bun run desktop:package -- --platform ${{ matrix.platform }}');
+    expect(workflow).toContain(
+      'subject-path: artifacts/release-assets/${{ matrix.platform }}-${{ matrix.arch }}/*'
+    );
     expect(workflow).not.toContain('run: bun run sbom');
   });
 

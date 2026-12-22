@@ -14,7 +14,6 @@ export const HANDOFF_SOURCE_REVISION = 'orders-r18-7f3a';
 export const HANDOFF_BASELINE_REVISION = 'orders-r17-b9c1';
 const HANDOFF_PACKAGE_SOURCE = 'scripts/fixtures/developer-handoff/package.json';
 const HANDOFF_LOCK_SOURCE = 'scripts/fixtures/developer-handoff/bun.lock';
-const HANDOFF_PATCH_SOURCE = 'patches/brace-expansion@5.0.12.patch';
 const INSPECTION_MANIFEST_SOURCE = 'apps/web/src/orders-review-inspection-manifest.json';
 const INSPECTION_MANIFEST_ARCHIVE_PATH = 'inspection/orders-review-r18.inspection.json';
 const INSPECTION_MANIFEST_DIGEST =
@@ -23,8 +22,8 @@ export const HANDOFF_TOOLCHAIN = Object.freeze({
   runtime: 'bun@1.3.14',
   react: '19.2.8',
   typescript: '7.0.2',
-  vite: '8.1.5',
-  storybook: '10.5.4'
+  vite: '8.1.7',
+  storybook: '10.6.11'
 });
 
 const encoder = new TextEncoder();
@@ -440,26 +439,24 @@ function handoffPackage() {
     },
     dependencies: { react: '19.2.8', 'react-dom': '19.2.8' },
     devDependencies: {
-      '@storybook/addon-a11y': '10.5.4',
-      '@storybook/react-vite': '10.5.4',
+      '@storybook/addon-a11y': '10.6.11',
+      '@storybook/react-vite': '10.6.11',
       '@playwright/test': '1.61.1',
       '@types/react': '19.2.17',
       '@types/react-dom': '19.2.3',
       '@vitejs/plugin-react': '6.0.4',
-      storybook: '10.5.4',
+      storybook: '10.6.11',
       typescript: '7.0.2',
-      vite: '8.1.5'
+      vite: '8.1.7'
     },
     overrides: {
-      '@vitest/expect': '4.1.11',
-      '@vitest/pretty-format': '4.1.11',
-      '@vitest/spy': '4.1.11',
-      '@vitest/utils': '4.1.11',
-      'brace-expansion': '5.0.12',
-      vite: '8.1.5'
-    },
-    patchedDependencies: {
-      'brace-expansion@5.0.12': 'patches/brace-expansion@5.0.12.patch'
+      '@vitest/expect': '4.1.12',
+      '@vitest/pretty-format': '4.1.12',
+      '@vitest/spy': '4.1.12',
+      '@vitest/utils': '4.1.12',
+      '@joshwooding/vite-plugin-react-docgen-typescript': '0.9.1',
+      semver: '7.8.6',
+      vite: '8.1.7'
     }
   };
 }
@@ -622,7 +619,7 @@ try {
 }
 `;
 
-const filesFor = (rootLock, packageText, standaloneLock, patchText, inspectionText) => {
+const filesFor = (rootLock, packageText, standaloneLock, inspectionText) => {
   let packageJson;
   try {
     packageJson = JSON.parse(packageText);
@@ -636,7 +633,6 @@ const filesFor = (rootLock, packageText, standaloneLock, patchText, inspectionTe
   return new Map([
     ['package.json', packageText],
     ['bun.lock', consumerLock(standaloneLock, rootLock, packageJson)],
-    ['patches/brace-expansion@5.0.12.patch', patchText],
     [
       'tsconfig.json',
       `${canonicalJson({ compilerOptions: { jsx: 'react-jsx', module: 'ESNext', moduleResolution: 'Bundler', strict: true, noEmit: true, target: 'ES2022', lib: ['ES2022', 'DOM', 'DOM.Iterable'], skipLibCheck: true }, include: ['src', '.storybook'] })}\n`
@@ -940,11 +936,10 @@ export function assertReceipt(receipt, archivePayload, archive, expectedBuild) {
 }
 
 export async function createDeveloperHandoffArchive(root = process.cwd()) {
-  const [rootLock, packageText, standaloneLock, patchText, inspectionText] = await Promise.all([
+  const [rootLock, packageText, standaloneLock, inspectionText] = await Promise.all([
     readFile(resolve(root, 'bun.lock'), 'utf8'),
     readFile(resolve(root, HANDOFF_PACKAGE_SOURCE), 'utf8'),
     readFile(resolve(root, HANDOFF_LOCK_SOURCE), 'utf8'),
-    readFile(resolve(root, HANDOFF_PATCH_SOURCE), 'utf8'),
     readFile(resolve(root, INSPECTION_MANIFEST_SOURCE), 'utf8')
   ]);
   const inspection = JSON.parse(inspectionText);
@@ -963,7 +958,7 @@ export async function createDeveloperHandoffArchive(root = process.cwd()) {
     throw new Error('Published inspection manifest is invalid or stale');
   }
   const build = await canonicalBuildProvenance(root);
-  const files = filesFor(rootLock, packageText, standaloneLock, patchText, inspectionText);
+  const files = filesFor(rootLock, packageText, standaloneLock, inspectionText);
   let totalBytes = 0;
   for (const [path, contents] of files) {
     safeArchivePath(path);

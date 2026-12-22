@@ -30,7 +30,7 @@
   ],
   "dependencies": {
     "@selene/project-schema": "workspace:*",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "scripts": {
     "build": "bun run --cwd ../project-schema build && tsc -p tsconfig.json",

@@ -18,7 +18,6 @@ const readFixture = async (name) =>
   JSON.parse(await readRoot(`scripts/fixtures/governance/${name}.json`));
 const workflowSources = await Promise.all([
   readRoot('.github/workflows/ci.yml'),
-  readRoot('.github/workflows/postgres-integration.yml'),
   readRoot('.github/workflows/security.yml')
 ]);
 const workflowContexts = workflowJobNames(workflowSources);
