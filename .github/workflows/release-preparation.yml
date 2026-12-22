@@ -63,7 +63,7 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Create version and changelog pull request
-        uses: changesets/action@8488615a623b1b9c987934bb89eae8af6a946ac1 # v2.1.1
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           version-script: bun run version-packages
           commit-message: 'chore: version packages'
@@ -188,7 +188,7 @@ jobs:
           # and macOS/Windows checks retain their normal sandbox behavior.
           SELENE_DESKTOP_SMOKE_NO_SANDBOX: ${{ matrix.platform == 'linux' && 'true' || 'false' }}
       - name: Upload bounded unsigned release assets
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Selene-desktop-${{ matrix.platform }}-${{ matrix.arch }}-${{ inputs.release_sha || github.sha }}
           path: artifacts/release-assets/${{ matrix.platform }}-${{ matrix.arch }}
@@ -278,7 +278,7 @@ jobs:
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
       - name: Upload bounded protected signed release assets
         if: steps.signing.outputs.enabled == 'true'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Selene-signed-desktop-${{ matrix.platform }}-${{ matrix.arch }}-${{ inputs.release_sha }}
           path: artifacts/release-assets/${{ matrix.platform }}-${{ matrix.arch }}
@@ -316,21 +316,21 @@ jobs:
           SELENE_RELEASE_SHA: ${{ inputs.release_sha }}
       - name: Download verified unsigned artifacts
         if: '!inputs.sign_desktop_artifacts'
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: Selene-desktop-*
           path: release-assets
           merge-multiple: true
       - name: Download verified signed artifacts
         if: inputs.sign_desktop_artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: Selene-signed-desktop-*
           path: release-assets
           merge-multiple: true
       - name: Download verified unsigned Linux artifact for signed release
         if: inputs.sign_desktop_artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: Selene-desktop-linux-x64-*
           path: release-assets
